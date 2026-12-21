@@ -3,9 +3,9 @@
  * Kunena Latest Module
  * @package Kunena.mod_kunenalatest
  *
- * @Copyright (C) 2008 - 2025 Kunena Team. All rights reserved.
+ * @copyright (C) 2008 - 2016 Kunena Team. All rights reserved.
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
- * @link https://www.kunena.org
+ * @link http://www.kunena.org
  **/
 
 .klatest li {
@@ -32,7 +32,8 @@
 	font-family: Arial, Helvetica, sans-serif;
 	margin-left: 3px;
 	font-size: .75em;
-	white-space: nowrap;
+	vertical-align:top;
+	white-space:nowrap;
 }
 .klatest-itemdetails li {
 	margin-bottom: 0 !important;
@@ -43,7 +44,7 @@
 	font-size: 12px;
 }
 .klatest-avatar {
-	float: left;
+	float:left;
 	display: block;
 	margin-right: 5px;
 }
@@ -53,7 +54,7 @@
 	padding: 1px;
 }
 .klatest-topicicon {
-	float: left;
+	float:left;
 	display: block;
 	margin-right: 5px;
 }
@@ -74,38 +75,13 @@ p.klatest-more {
 	clear: both;
 }
 .klatest-itemdetails li.klatest-author {
-	display: inline;
+	display:inline;
 }
 .klatest-itemdetails li.klatest-posttime {
-	display: block;
+	display:block;
 }
 
 .klatest-preview-content li {
 	margin-bottom: 0 !important;
 	display: block;
-}
-
-.kwho-guest {
-	color: #666666;
-}
-
-.kwho-user {
-	color: #5388B4;
-}
-
-.kwho-moderator {
-	color: #0000FF;
-}
-
-.kwho-globalmoderator {
-	color: #800000;
-}
-
-.kwho-admin {
-	color: #FF0000;
-}
-
-.kwho-blocked,
-.kwho-banned {
-	color: #A39D49;
 }

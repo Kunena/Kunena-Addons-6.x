@@ -1,40 +1,27 @@
 <?php
-
 /**
  * Kunena Login Module
+ * @package Kunena.mod_kunenalogin
  *
- * @package       Kunena.mod_kunenalogin
- *
- * @Copyright (C) 2008 - 2025 Kunena Team. All rights reserved.
- * @license       http://www.gnu.org/copyleft/gpl.html GNU/GPL
- * @link          https://www.kunena.org
+ * @copyright (C) 2008 - 2016 Kunena Team. All rights reserved.
+ * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
+ * @link http://www.kunena.org
  **/
-
-defined('_JEXEC') or die();
-
-use Joomla\CMS\Factory;
-use Joomla\CMS\Language\Text;
-use Kunena\Forum\Libraries\Forum\KunenaForum;
-use Kunena\Module\KunenaLogin\Site\ModuleKunenaLogin;
+defined ( '_JEXEC' ) or die ();
 
 // Kunena detection and version check
-$minKunenaVersion = '6.4';
-
-if (!class_exists('Kunena\Forum\Libraries\Forum\KunenaForum') || !KunenaForum::isCompatible($minKunenaVersion)) {
-    echo Text::sprintf('MOD_KUNENALOGIN_KUNENA_NOT_INSTALLED', $minKunenaVersion);
-
-    return;
+$minKunenaVersion = '3.0';
+if (!class_exists('KunenaForum') || !KunenaForum::isCompatible($minKunenaVersion)) {
+	echo JText::sprintf('MOD_KUNENALOGIN_KUNENA_NOT_INSTALLED', $minKunenaVersion);
+	return;
 }
-
 // Kunena online check
 if (!KunenaForum::enabled()) {
-    echo Text::_('MOD_KUNENALOGIN_KUNENA_OFFLINE');
-
-    return;
+	echo JText::_('MOD_KUNENALOGIN_KUNENA_OFFLINE');
+	return;
 }
 
-// Make sure that Kunena is loaded so this module can also be used on non-kunena pages
-Factory::getApplication()->bootComponent('com_kunena');
+require_once __DIR__ . '/class.php';
 
 /** @var stdClass $module */
 /** @var JRegistry $params */
